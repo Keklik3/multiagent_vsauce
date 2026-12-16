@@ -1,4 +1,4 @@
-from langchain.tools import BaseTool
+from langchain.tools import tool
 import requests
 from dotenv import load_dotenv
 import os
@@ -14,7 +14,7 @@ load_dotenv()
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 
-def web_serach(query: str) -> str:
+def web_search(query: str) -> str:
     """Веб поиск недавней и надежной информации по теме. Возвращает заголовок, URL и контент"""
     results = tavily.search(query=query, max_results=5)
 
